@@ -44,9 +44,14 @@
     const add = (o, list) => { o.i = items.length; o.col = k; items.push(o); list.push(o); };
     for (const e of calEvents(k)) {
       const s = toM(e.start);
+      // 何日か続く予定の最後の日：0時から終わる時刻まで（続き）
+      if (s == null && e.span && toM(e.end) != null) {
+        add({ type: 'event', k, e, s: 0, end: Math.max(toM(e.end), 15), label: e.title || EV_LABEL[e.kind] || '予定', time: `（続き）〜${e.end}`, place: placeOf(e.memo), cls: `ev ${e.kind}${e.gid ? ' shared' : ''}` }, blocks);
+        continue;
+      }
       if (s == null) { add({ type: 'event', k, e, label: e.title || EV_LABEL[e.kind] || '予定', cls: `ev ${e.kind}${e.gid ? ' shared' : ''}` }, chips); continue; }
       let end = toM(e.end);
-      if (end == null) end = Math.min(24 * 60, s + 60);
+      if (end == null) end = e.span ? 24 * 60 : Math.min(24 * 60, s + 60); // 何日か続く予定の最初の日は、その日の終わりまで
       else if (end <= s) end = 24 * 60; // 日をまたぐ予定は、その日の終わりまで（続きは次の日）
       add({ type: 'event', k, e, s, end, label: e.title || EV_LABEL[e.kind] || '予定', time: evTime(e), place: placeOf(e.memo), cls: `ev ${e.kind}${e.gid ? ' shared' : ''}` }, blocks);
     }

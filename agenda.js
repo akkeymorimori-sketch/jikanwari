@@ -38,7 +38,9 @@
       const date=addDays(parseYmd(today),n), k=ymd(date);
       for(const e of calEvents(k)){
         if(filter==='events'&&e.kind==='exam'||filter==='tasks'&&e.kind!=='exam') continue;
-        out.push({type:'event',date:k,time:e.start?evTime(e):'時刻なし',sort:e.start||'24:00',title:e.title||EV_LABEL[e.kind]||'予定',label:EV_LABEL[e.kind]||'予定',sub:[e.gid?'共有予定':'',placeOf(e.memo)].filter(Boolean).join('・'),event:e});
+        // 何日か続く予定は、日ごとに出して期間を添える（あいだの日は「終日」）
+        const spanTx=e.span?`${md(parseYmd(e.span.from))}〜${md(parseYmd(e.span.to))}`:'';
+        out.push({type:'event',date:k,time:e.start||e.end?evTime(e):e.span?'終日':'時刻なし',sort:e.start||(e.span?'00:00':'24:00'),title:e.title||EV_LABEL[e.kind]||'予定',label:EV_LABEL[e.kind]||'予定',sub:[spanTx,e.gid?'共有予定':'',placeOf(e.memo)].filter(Boolean).join('・'),event:e});
       }
       if(filter==='all'&&$('#agendaClasses').checked&&state.useGrid){
         const at=new Set(attendOn(date));

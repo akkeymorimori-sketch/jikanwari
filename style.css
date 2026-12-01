@@ -389,6 +389,58 @@ dialog::backdrop { background: var(--backdrop); }
 .row.end > * { flex: none; }
 .row.split { justify-content: space-between; }
 .row.split > * { flex: none; }
+.inline { display: flex; align-items: center; gap: 8px; }
+.gradeRow .inline input { min-height: 20px; }
+#gradesPanel > .sec > button { margin: 6px 6px 6px 0; }
+/* 今日から先の予定一覧 */
+.agendaHome { display: block; width: 100%; min-height: 44px; margin-top: 12px; }
+.agendaControls h2 { margin: 0; }
+.agendaFilters, .agendaOptions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.agendaFilters button { min-height: 44px; }
+.agendaFilters button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--text); font-weight: bold; }
+.agendaOptions { column-gap: 18px; }
+.agendaOptions input { min-width: 20px; min-height: 20px; }
+.agendaDay h3 { margin: 0 0 8px; font-size: 16px; }
+.agendaDay ul, .agendaFold ul { padding: 0; margin: 0; list-style: none; }
+.agendaItem { display: flex; gap: 8px; align-items: center; border-bottom: 1px solid var(--line-soft); }
+.agendaItem:last-child { border-bottom: none; }
+.agendaItem > input { flex: none; width: 22px; height: 22px; }
+.agendaEntry { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 12px 0; min-height: 52px; text-align: left; border: none; border-radius: 0; background: none; color: var(--text); }
+.agendaWhen { flex: 0 0 90px; font-size: 12px; color: var(--sub); overflow-wrap: anywhere; }
+.agendaItem > input + .agendaEntry .agendaWhen { flex-basis: 60px; }
+.agendaDue { color: var(--over); font-weight: bold; }
+.agendaBody { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.agendaBody b { display: block; font-size: 14px; }
+.agendaBody small { display: block; font-size: 12px; margin-top: 3px; color: var(--sub); }
+.agendaCompleted .agendaBody b { text-decoration: line-through; }
+.agendaFold > summary { padding: 6px 0; cursor: pointer; font-size: 14px; font-weight: bold; }
+#agendaMore { display: block; width: 100%; min-height: 44px; }
+@media(max-width:360px) { .agendaWhen { flex-basis: 76px; } .agendaItem > input + .agendaEntry .agendaWhen { flex-basis: 46px; } .agendaEntry { gap: 7px; } }
+.intList {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 4px; margin-bottom: 8px;
+}
+.intList .course { cursor: pointer; }
+.course .when { display: block; font-size: 11px; color: var(--sub); }
+
+/* ===== ダイアログ ===== */
+dialog {
+  border: none; border-radius: 10px; width: min(600px, 94vw); padding: 0;
+  background: var(--surface); color: var(--text);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto; overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: var(--backdrop); }
+.dlg { padding: 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.row { display: flex; gap: 6px; align-items: center; }
+.row > * { flex: 1; }
+.row > button, .row > .narrow, .row > .inline, .row > .hint { flex: none; }
+.narrow { width: auto; }
+.row.end { justify-content: flex-end; }
+.row.end > * { flex: none; }
+.row.split { justify-content: space-between; }
+.row.split > * { flex: none; }
 /* 授業の期間：説明は上の行、日付の2つは下の行（スマホの幅に縮めて収める。狭すぎるときは縦に並べる） */
 #cIntRow { display: grid; gap: 4px; margin: 6px 0; }
 .dateRange { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 6px; }
@@ -436,8 +488,15 @@ details.sec[open] > * + *, #aiBox[open] > * + * { margin-top: 8px; }
 details.sec > a, #aiBox > a { display: block; }
 
 /* 学期 */
-.termBox { flex: 1; display: flex; flex-direction: column; gap: 4px; }
-.termBox .row > span, .termBox .row > button { flex: none; }
+/* 学期の一覧：1つの学期を1つの丸いまとまりに（名前の行は欄が行いっぱい、右に「表示中」「○件」「削除」） */
+#termList { list-style: none; padding: 0; margin: 0; }
+#termList > li { border: none; padding: 0; }
+.termBox.formGrp { margin: 8px 0; }
+.termBox.formGrp { flex: 1; width: 100%; min-width: 0; box-sizing: border-box; } /* どの学期も同じ幅いっぱい */
+.termName > input { font-weight: bold; min-width: 0; } /* 名前が長くても、まとまりが右にはみ出さない */
+.termName > .tag, .termName > i { flex: none; white-space: nowrap; }
+.formLine > button.termDel:not(#_) { color: var(--danger); background: none; padding: 0 6px; }
+.formLine > button.tClr:not(#_) { width: 32px; height: 32px; padding: 0; background: none; color: var(--sub); }
 
 /* 共有 */
 #sharePreview { display: flex; flex-direction: column; gap: 8px; }
@@ -459,11 +518,24 @@ details.sec > a, #aiBox > a { display: block; }
 .calCard { display: flex; flex-direction: column; gap: 8px; }
 .calNav { justify-content: space-between; }
 .calNav > b { flex: none; font-size: 16px; }
-/* ‹ › は枠なしの丸。見た目は40pxだけど、押せる所は外側に広げて44px以上。年月の文字との間はどちらにも反応しないすきま */
-.calNav > button { width: 40px; height: 40px; min-width: 0; min-height: 0; padding: 0 0 3px; border: none; border-radius: 50%;
-  background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--sub); font-size: 24px; line-height: 1;
-  display: grid; place-items: center; position: relative; z-index: 1; }
+/* ‹ › は丸を描かずに細い矢印だけ（アクセントの色）。年月の文字のすぐ両わきに置く。押せる所は外側に広げて44px以上。
+   押してる間だけうすい丸を出す。横にスワイプしても切りかわる（app.js の「年・月の切りかえ：横にスワイプでも」） */
+.calNav { justify-content: center; gap: 4px; }
+.calNav > button { width: 40px; height: 40px; min-width: 0; min-height: 0; padding: 0; border: none; border-radius: 50%;
+  background: none; color: var(--accent); font-size: 0; line-height: 1;
+  display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; transition: background .15s; }
+/* ↑ grid だと、見えない「‹」の文字（font-size: 0）が2段目になって、矢印の絵が上にずれてた（年月の文字より約5px上）。flex の横並びなら真ん中 */
+.calNav > button::before { content: ''; width: 22px; height: 22px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat; }
+.calNav > button:last-child::before { transform: scaleX(-1); }
+.calNav > button:active { background: color-mix(in srgb, var(--text) 9%, transparent); }
+.calNav > button:disabled { color: var(--muted); background: none; border: none; }
 .calNav > button::after { content: ''; position: absolute; inset: -6px; }
+/* 収入・支出を開いたとき、読み上げ用に「収入」「支出」のタブにフォーカスを置く（resetMoneyScroll）。
+   iPhone はそれに青い四角を出すので、キーボードで操作してないとき（html.kbd がないとき）は出さない */
+html:not(.kbd) .moneyTabs button:focus { outline: none; box-shadow: none; }
+.calNav > b:not(.vh), .calNav > .calTitleWrap { flex: none; min-width: 7.5em; text-align: center; }
 .calNav > .calTitleWrap { text-align: center; }
 .calNav > .calTitleWrap > b { font-size: 17px; }
 #calGrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
@@ -506,6 +578,16 @@ details.sec > a, #aiBox > a { display: block; }
 .ev.int { background: #c2410c; }
 .ev.off { background: #5c636a; }
 .more { font-size: 10px; color: var(--sub); }
+/* 何日か続く予定の帯：続く側はマスの外（すき間）までのばして、となりの日の帯とつなげる。
+   マスは縦だけ切る（overflow: hidden だと横にものばせないので clip-path で） */
+.cd { overflow: visible; clip-path: inset(0 -4px); }
+.ev.sp.spL { margin-left: -2px; padding-left: 4px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.ev.sp.spR { margin-right: -4px; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.ev.spGap { background: none; }
+#dayList .evSpan { margin-left: 4px; }
+#evDateRow.evDateGone { display: none !important; } /* 日付は「開始」の行へ移した */
+.formLine > :is(#evDate, #evEndDate) { min-width: 0; width: 8.6em; }
+.formLine > :is(#evStart, #evEnd) { min-width: 0; width: 6.2em; }
 .calLegend { display: flex; gap: 4px; flex-wrap: wrap; }
 .calLegend .ev { display: inline-block; padding: 0 5px; }
 
@@ -1218,7 +1300,7 @@ html.pageC #wallBg::after { background: var(--pageC); }
 .syBtns { display: flex; gap: 8px; margin-top: 10px; }
 
 .wgHead { font-size: 1em; margin: 12px 0 6px; }
-.nBox ~ .wgBox { margin-top: 12px; padding-top: 4px; border-top: 1px solid rgba(128, 128, 128, .3); }
+.nBox ~ .wgBox { margin-top: 12px; }
 
 /* ===== ダイアログをステータスバーの下から始める ===== */
 dialog {
@@ -1263,12 +1345,6 @@ dialog {
 
 /* ===== 欠席の上限をまとめて設定 ===== */
 .absBulk .row { flex-wrap: wrap; }
-#abNBox, #abCBox {
-  flex: none; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
-}
-#abR { flex: 1; min-width: 6em; }
-.absBulk label.row { justify-content: flex-start; }
-.absBulk label.row > input { flex: none; }
 
 /* ===== 時限の時刻：枠からはみ出さないように ===== */
 #sTimes { table-layout: fixed; }
@@ -1278,8 +1354,6 @@ dialog {
 .wallDim b { min-width: 3em; text-align: right; font-weight: normal; }
 
 /* 遅刻 */
-.lateRule { margin-top: 10px; }
-.lateRule > span { flex: none; }
 #lateSummary { margin-top: 6px; }
 
 /* 共有のQRコード */
@@ -1435,10 +1509,10 @@ dialog {
 .alList li.off :is(input[type="time"], .alInfo b, .alInfo small) { color: var(--muted); }
 .alList .alDel { margin-left: 0; }
 /* スイッチ：押したらすぐ反映される設定（目覚ましの一覧と「アラームを使う」「イヤホンで鳴らす」・設定の画面）。オフのレールも背景と3:1以上 */
-:is(.alTg, .alSw, #settingsDlg) input[type="checkbox"] { appearance: none; -webkit-appearance: none; flex: none; width: 46px; height: 28px; min-width: 46px; margin: 0; padding: 0; border: none; border-radius: 999px; background: var(--ctl-border); position: relative; cursor: pointer; transition: background .2s; }
-:is(.alTg, .alSw, #settingsDlg) input[type="checkbox"]::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: left .2s; }
-:is(.alTg, .alSw, #settingsDlg) input[type="checkbox"]:checked { background: var(--ok); }
-:is(.alTg, .alSw, #settingsDlg) input[type="checkbox"]:checked::after { left: 21px; }
+:is(.alTg, .alSw, #settingsDlg, .formGrp) input[type="checkbox"] { appearance: none; -webkit-appearance: none; flex: none; width: 46px; height: 28px; min-width: 46px; margin: 0; padding: 0; border: none; border-radius: 999px; background: var(--ctl-border); position: relative; cursor: pointer; transition: background .2s; }
+:is(.alTg, .alSw, #settingsDlg, .formGrp) input[type="checkbox"]::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: left .2s; }
+:is(.alTg, .alSw, #settingsDlg, .formGrp) input[type="checkbox"]:checked { background: var(--ok); }
+:is(.alTg, .alSw, #settingsDlg, .formGrp) input[type="checkbox"]:checked::after { left: 21px; }
 :is(.alTg, .alSw, #settingsDlg) input[type="checkbox"]:is(:disabled, [aria-disabled="true"]) { cursor: default; background: var(--line); }
 /* 設定と目覚ましのスイッチは行の右端に（説明の文が左） */
 :is(#settingsDlg label, label.alSw):has(> input[type="checkbox"]) { display: flex; align-items: center; gap: 10px; }
@@ -1485,10 +1559,6 @@ dialog {
 
 #toPeriods { width: 100%; margin-top: 10px; }
 #defSessBox { margin-top: 12px; }
-#defSessBox .dsRow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-#defSessBox #dsN { width: 4em; }
-#defSessBox select { flex: 1; min-width: 0; }
-#defSessBox #dsGo { width: 100%; }
 
 #iconBox .icList { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 #iconBox .icList button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px; font-size: .8em; }
@@ -2165,7 +2235,7 @@ html[data-page-scheme]:not(.hasWall) .tagLegend { color: var(--page-fg); }
 #qaCard .qaH { font-size: 13px; color: var(--sub); font-weight: normal; margin: 0 0 6px; }
 .qaRow { display: flex; gap: 6px; align-items: flex-end; }
 #qaIn { flex: 1; min-width: 0; resize: none; min-height: 40px; margin: 0; line-height: 1.4; font: inherit; box-sizing: border-box; }
-#qaGo { flex: none; margin: 0; white-space: nowrap; }
+#qaGo { flex: none; margin: 0; white-space: nowrap; min-height: 40px; border-radius: 999px; padding: 0 16px; } /* 入れる欄と同じ高さ */
 .qaPrev { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .qaPrev:empty { display: none; }
 .qaItem { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; }
@@ -2195,12 +2265,9 @@ button.qaChip { cursor: pointer; margin: 0 4px 4px 0; }
 .clsList li > span { display: flex; gap: 6px; }
 .clsList button { margin: 0; min-height: 34px; padding: 4px 10px; }
 .clsList .qaFocus { outline: 2px solid var(--accent); outline-offset: 1px; }
-/* 課題の変更：「ホームに出す」は締切の下の段に（横に並べると選ぶ欄が押しつぶされて中身が見えなかった） */
-#ctDueBox { flex-wrap: wrap; }
-#ctDueBox > input[type="date"] { flex: 1; min-width: 0; }
-#ctDueBox > .leadRow { flex-basis: 100%; white-space: nowrap; }
-#ctDueBox > .leadRow > select { flex: 1; min-width: 0; }
-#ctDueBox > .leadRow > .leadN { flex: none; }
+/* 課題の変更：「締切」と「ホームに出す」は別の行（まとまりの中。app.js の「入力欄を丸いまとまりにする」） */
+#ctDueBox.formSub { display: contents; }
+#ctDueBox.formSub[hidden] { display: none; }
 
 /* 送るのボタン：「送る」を上の段に大きく、コピーとQRを下の段に半分ずつ（3つ横に並べるとはみ出した） */
 :has(> #shareSend) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -2222,7 +2289,7 @@ button.qaChip { cursor: pointer; margin: 0 4px 4px 0; }
 /* Googleで同期：説明とボタンがくっついてた */
 #syncOn { margin-top: 10px; }
 /* 収入：年と月の切り替えボタンを同じ大きさに・「目標額」を「上限」と同じ文字に */
-#inPrev, #inNext, .fcHead button { min-width: 44px; min-height: 36px; font-size: 18px; }
+/* 収入の年・見込みの ‹ ›：見た目はほかの ‹ › と同じ（矢印だけ） */
 .inGoalRow { font-size: 13px; color: var(--muted); }
 /* 目覚まし「この先1週間」：止めるボタンをいつも右にそろえる */
 #alNext li { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; }
@@ -2255,7 +2322,7 @@ html { touch-action: manipulation; }
 
 /* 設定 → AI：がくログのAI（キー不要）のときは、キー・モデルの欄を出さずに「今日はあと◯回」 */
 #aiBox:not(.gaku) #sGakuLeft,
-#aiBox.gaku :is(#sKeyLink, .aiKeyH, #sKey, #sKeyPaste, #sModelPick, #sModel) { display: none; }
+#aiBox.gaku :is(#sKeyLink, .aiKeyH, #sKey, #sKeyPaste, #sKeySyncBox, #sModelPick, #sModel) { display: none; }
 .aiLeft { margin: 8px 0 0; font-weight: bold; }
 
 /* AIの準備：キーなしの「がくログのAI」を先に出す・読み取るボタンの下の「今日あと◯回」 */
@@ -2302,7 +2369,7 @@ html { touch-action: manipulation; }
 
 /* ===== 収入：月ごとの円グラフ・カレンダーから収入へ ===== */
 .inMonthCard { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
-.inMonthCard .calNav { justify-content: center; gap: 12px; }
+.inMonthCard .calNav { justify-content: center; gap: 4px; }
 .inMonthCard .inGoalRow { margin-top: 10px; }
 #inMonths tr[data-inmonth]:not(.empty) { cursor: pointer; }
 #dayList .inGoRow { border: 0; padding-top: 4px; }
@@ -2329,8 +2396,137 @@ html { touch-action: manipulation; }
 html:not(.off-job):not(.off-spend) .moneyTabs + h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 /* 片方だけのときは、ふつうのマスと同じに説明も出す */
 .off-spend #incomeBtn small, .off-job #spendBtn small { display: -webkit-box !important; }
-.spPhotoRow { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
-.spPhotoRow button { flex: 1; }
+/* 支出を追加：見出しの右に「詳細設定」、金額の右にレシート、項目はプルダウン */
+.spAddHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; }
+.spAddHead h3 { margin: 0; }
+/* ----- 入力のまとまり（iPhone の設定のような見た目。支出・予定・課題・収入など） -----
+   角の丸い面（.formGrp）に行（.formLine）を並べ、左に項目名・右に値（丸い面の中）。行の間に細い線。
+   .formLine.full は項目名なしで欄が行いっぱい（タイトル・メモ）。チェックは右端のスイッチ */
+.formGrp { --pill: color-mix(in srgb, var(--text) 11%, var(--surface)); background: color-mix(in srgb, var(--text) 6%, var(--surface));
+  border-radius: 22px; padding: 0 16px; margin: 8px 0 10px; }
+.formLine { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 7px 0; margin: 0; font-size: 16px; font-weight: normal; color: var(--text);
+  border-top: 1px solid color-mix(in srgb, var(--text) 13%, transparent); }
+.formGrp > .formLine:first-child, .formGrp > .formLine[hidden]:first-child + .formLine { border-top: none; }
+.formGrp .formLine[hidden] { display: none; }
+/* まとまりの中の行は、前の見た目の余白（#alAutoRow の margin-top など）を持ちこまない。行の高さだけで文字が真ん中に来るように */
+.formGrp .formLine:not(#_) { margin: 0; }
+.formLine > span:first-child { flex: 1; min-width: 0; }
+.formLine > i { font-style: normal; color: var(--sub); }
+/* :where で弱くしておく（選ぶ欄・行いっぱいの欄・画面ごとの幅の指定が勝つように） */
+.formLine > :where(input:not([type="checkbox"]):not([type="radio"]), select) { flex: none; width: auto; max-width: 62%; min-width: 0; height: 38px; margin: 0; padding: 0 14px;
+  border: none; border-radius: 999px; background: var(--pill); color: var(--text); font-size: 16px; text-align: right; }
+/* 選ぶ欄：枠のない文字と矢印（iPhone の「繰り返し しない ⌃⌄」のように） */
+.formLine > select { appearance: none; -webkit-appearance: none; background: none; color: var(--sub); padding: 0 22px 0 4px; text-align-last: right;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-size: 5px 5px; background-position: right 8px top 16px, right 3px top 16px; background-repeat: no-repeat; }
+.formLine > button:not(.hintQ) { flex: none; margin: 0; min-height: 0; height: 38px; padding: 0 14px; border: none; border-radius: 999px; background: var(--pill); font-size: 15px; }
+/* 項目名なしで欄が行いっぱい（タイトル・メモ） */
+.formLine.full > :is(input, textarea) { flex: 1; max-width: none; height: auto; min-height: 38px; padding: 6px 0; margin: 0; border: none; border-radius: 0;
+  background: none; color: var(--text); font: inherit; font-size: 16px; text-align: left; }
+.formLine.full > textarea { resize: vertical; }
+/* スイッチは行の右端（設定の画面のスイッチの margin: 0 より強く） */
+.formLine > input[type="checkbox"]:not(#_) { margin-left: auto; }
+/* iOS は日付・時刻の欄に中身ぶんの最小幅をつけるので、中の文字も右寄せで縮められるように */
+.formLine > input::-webkit-date-and-time-value { min-width: 0; text-align: right; }
+.formLine > .hintQ { align-self: center; top: -0.55em; margin-left: -7px; } /* 「？」は文字のすぐ右上（行の上のほうに離れない） */
+.formLine > #spAmt, .formLine > #spGoal { width: 8.5em; }
+/* 予定・課題・収入のまとまり（app.js の「入力欄を丸いまとまりにする」） */
+.formSub { display: contents; }
+.formSub[hidden] { display: none; }
+.formLine > .leadN { width: 4em; }
+#evGrp, #ctGrp { margin: 0; }
+.formLine > #inGross, .formLine > #inNet { width: 8.5em; }
+.formLine > #inJob { width: 11em; }
+.formLine > :is(#cName, #cTeacher, #cRoom) { width: 11em; }
+.formLine > #cShort { width: 8em; }
+#cIntRow.formSub { display: contents; }
+/* まとまりの上の小さい見出し（iPhone の設定の「全部のアラーム」のような） */
+.formGrpH { margin: 18px 6px 4px; font-size: 13px; font-weight: normal; color: var(--sub); }
+.formGrp > .formSub:first-child > .formLine:first-child { border-top: none; }
+#alCls.formSub { display: contents; }
+/* 目覚まし：曜日のボタンは行いっぱい、音の行は 音｜音量｜▶、時限の行は 時限｜時刻｜音量｜× */
+.formLine > .alDays { flex: 1; margin: 0; }
+.alSndLine > #alNewSnd { flex: 1; min-width: 0; max-width: none; }
+.formLine > #alPlay { width: 44px; padding: 0; }
+.alClsLine > input[type="time"], .alJob .formLine > input[type="time"] { min-width: 0; width: 6.6em; }
+.formLine > .alDel { margin-left: 0; height: 32px; padding: 0 10px; background: none; color: var(--sub); }
+.alJob .formLine > input[data-f="job"] { width: 9em; }
+.alJob { padding: 0 16px; border-bottom: none; }
+#alOnceAdd, #alJobAdd { border-radius: 999px; }
+/* まとまりの下に置く丸いボタン（学期・休みの「追加」など） */
+.pillBtn { border-radius: 999px; padding-left: 16px; padding-right: 16px; }
+.formLine > :is(#abN, #abC, #dsN) { width: 5em; }
+/* 設定：まとまりの中の行 */
+#settingsDlg .formGrp { margin: 8px 0; }
+.formLine > #sPeriods { width: 5em; }
+.funSleepLine > span:first-child { flex: 1 0 auto; }
+.funSleepLine > input[type="time"] { min-width: 0; width: 6em; padding: 0 10px; }
+.funSleepLine { gap: 6px; }
+/* 時限の時刻：表のまま、まとまりの中で行ごとに線（行は renderTimes が作る） */
+#sTimesGrp { padding: 2px 16px; }
+#sTimes { width: 100%; border-collapse: collapse; }
+#sTimes td { padding: 7px 0; }
+#sTimes tr + tr td { border-top: 1px solid color-mix(in srgb, var(--text) 13%, transparent); }
+#sTimes td:nth-child(3) { color: var(--sub); text-align: center; width: 1.4em; }
+#sTimes input[type="time"] { height: 38px; border: none; border-radius: 999px; background: var(--pill); color: var(--text); padding: 0 12px; text-align: right; }
+#sTimes input::-webkit-date-and-time-value { min-width: 0; text-align: right; }
+.formLine > :is(#nTime, #nMTime) { min-width: 0; width: 6.6em; }
+.formLine > #annDate { min-width: 0; }
+#nTest { display: block; margin: 10px 0 0 auto; }
+/* 収入：年の合計・月をたたむ。月の「〇月」は押すと選べる（見た目は今までの見出しの文字） */
+.inSec { margin-top: 12px; }
+.inSec > summary { font-size: 16px; }
+#inMPick { width: auto; min-width: 0; padding: 4px 22px 4px 8px; border: none; border-radius: 999px; background: color-mix(in srgb, var(--text) 8%, var(--surface));
+  color: var(--text); font: inherit; font-weight: bold; font-size: 16px; text-align: center; appearance: none; -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-size: 5px 5px; background-position: right 11px top 15px, right 6px top 15px; background-repeat: no-repeat; }
+#inMPick { flex: none; }
+/* 収入・支出：同じ作り。月の欄の ‹ 〇月 › は上の年月へ移したので隠す。年月を選ぶ欄は見えない欄を重ねる（カレンダーと同じ） */
+#inMonthCard > .calNav { display: none !important; }
+.calTitleWrap { position: relative; }
+.ymPick { position: absolute; inset: 0; width: 100%; height: 100%; min-width: 0; max-width: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
+.recView { margin: 4px 0 8px; }
+#spMonths tr[data-spmonth], #inMonths tr[data-inmonth] { cursor: pointer; }
+#spMonths tr.on td { font-weight: bold; }
+#spMonths td, #spMonths th { padding: 6px 4px; text-align: left; }
+#spMonths td:nth-child(2), #spMonths th:nth-child(2) { text-align: right; }
+#spMonths tr.empty td { color: var(--muted); }
+.moneyOpt { width: min(420px, 92vw); }
+.moneyOpt .dlg { padding-bottom: 14px; }
+.formLine > :is(#inLimit, #inGoal, #inGoalM) { width: 8em; }
+#inMonSec .inMonthCard { border-top: none; margin-top: 0; padding-top: 0; }
+#inMonSec .fcHead button { display: none; } /* 見込みは選んだ月に合わせるので、見込みだけの ‹ › はいらない */
+#inMonSec .fcHead { justify-content: flex-start; margin-top: 12px; }
+#inMonSec .fcHead b { font-size: 15px; }
+.formLine > :is(#inLimit, #inGoal, #inGoalM) { width: 8.5em; }
+#cIntRow.formSub[hidden] { display: none; }
+/* まとまりの下のボタンも丸く（予定・課題・収入） */
+#homeTaskBox { margin: 6px 0 10px; }
+/* 授業の回のメニュー（休講・オンデマンド）：行いっぱいの選択肢。選んでるものは色と ✓ */
+#clsActDlg { width: min(420px, 92vw); }
+#clsActDlg .dlg { padding-bottom: 14px; }
+.formLine.clsAct { width: 100%; border: none; border-radius: 0; background: none; margin: 0; padding: 7px 0; min-height: 52px; text-align: left; font: inherit; font-size: 16px; color: var(--text); cursor: pointer; }
+.formLine.clsAct[aria-pressed="true"] { color: var(--accent); font-weight: bold; }
+.formLine.clsAct > i { color: var(--accent); font-style: normal; }
+/* カレンダーの日の授業：押せる丸いボタン。休講は取り消し線、オンデマは小さく印 */
+.clsDayRow { display: flex; align-items: center; gap: 8px; }
+.clsChips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 0; }
+.clsChip { margin: 0; min-height: 34px; padding: 4px 12px; border-radius: 999px; font-size: 14px; }
+.clsChip small { margin-left: 4px; font-size: 11px; color: var(--sub); }
+.clsChip.cancel { color: var(--muted); text-decoration: line-through; border-style: dashed; }
+.clsChip.cancel small { text-decoration: none; display: inline-block; }
+/* 授業の詳細の「この先の回」：ふつう｜休講｜オンデマ の切りかえ */
+.seg3 { display: inline-flex; flex: none; padding: 2px; border-radius: 999px; background: var(--pill); }
+.seg3 button { margin: 0; min-height: 32px; padding: 0 11px; border: none; border-radius: 999px; background: none; color: var(--sub); font-size: 13px; }
+.seg3 button[aria-pressed="true"] { background: var(--accent-strong); color: var(--on-accent); font-weight: bold; }
+.clsNextBtn { margin-left: 2px; }
+:is(#evBox, #taskBox) :is(.ctBtns, #evEditBox) button, :is(#inSave, #inCancel) { border-radius: 999px; padding-left: 16px; padding-right: 16px; }
+.formLine > #spMemo { width: 11em; }
+:is(#spendDlg, #spOptDlg, #incomeDlg) :is(#spOptBtn, #spSave, #spCancel, #spOptOk, #inOptBtn) { border-radius: 999px; padding-left: 16px; padding-right: 16px; }
+/* 詳細設定：支出の画面の上に出る小さい画面 */
+#spOptDlg { width: min(420px, 92vw); }
+#spOptDlg .dlg { padding-bottom: 14px; }
+.inTotal span, .spBal span { margin-right: 2px; }
 #spPic { display: flex; align-items: flex-end; gap: 10px; margin: 6px 0; }
 #spPic[hidden] { display: none; }
 #spPicImg { max-width: 120px; max-height: 160px; border-radius: 6px; border: 1px solid var(--line, #d1d5db); cursor: zoom-in; }
@@ -2343,7 +2539,6 @@ html:not(.off-job):not(.off-spend) .moneyTabs + h2 { position: absolute; width: 
 .spRow .spMemo { margin-left: 6px; color: var(--sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 0 1 auto; }
 .spRow .spAmt { margin-left: auto; padding-left: 8px; white-space: nowrap; }
 .spHasPic { color: var(--sub); }
-.spKeep { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--sub); margin: 8px 0; }
 .spBal { margin: 10px 0 2px; font-size: 14px; }
 .spBal b { font-size: 17px; margin-left: 2px; }
 .spBal b.over { color: var(--over); }

@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="apple-touch-icon.png">
 <title>がくログ</title>
-<link rel="stylesheet" href="style.css?v=339">
+<link rel="stylesheet" href="style.css?v=359">
 </head>
 <body>
 <header>
@@ -347,51 +347,48 @@
     <details class="sec">
       <summary><span id="offTitle">授業がない日</span> <small id="offSum"></small></summary>
       <ul id="offList"></ul>
-      <div class="row">
-        <input type="date" id="offFrom" aria-label="休みの開始日">
-        <span class="hint">〜</span>
-        <input type="date" id="offTo" aria-label="休みの終了日">
+      <!-- 入れる欄は丸いまとまり（予定・支出などと同じ見た目） -->
+      <div class="formGrp">
+        <label class="formLine"><span>最初の日</span><input type="date" id="offFrom" aria-label="休みの開始日"></label>
+        <label class="formLine"><span>最後の日</span><input type="date" id="offTo" aria-label="休みの終了日"></label>
+        <p class="hint">1日だけなら空でOK。1つの授業だけの休講は、授業をタップして登録してね</p>
+        <label class="formLine full"><input id="offNote" placeholder="メモ（例: 文化の日、大学祭）" aria-label="休みのメモ"></label>
       </div>
-      <div class="row">
-        <input id="offNote" placeholder="例: 文化の日、大学祭" aria-label="休みのメモ">
-        <button id="offAdd">追加</button>
-      </div>
-      <p class="hint">1日だけなら右の日付は空でOK。1つの授業だけの休講は、授業をタップして登録してね</p>
+      <div class="row end"><button id="offAdd" class="pillBtn">追加</button></div>
     </details>
 
     <details class="sec">
       <summary>曜日の振替 <small id="swapSum"></small></summary>
       <ul id="swapList"></ul>
-      <div class="row">
-        <input type="date" id="swapDate" aria-label="振替する日">
-        <span class="hint">は</span>
+      <div class="formGrp">
+        <label class="formLine"><span>振替する日</span><input type="date" id="swapDate" aria-label="振替する日"></label>
+        <label class="formLine"><span>その日に行う授業</span><select id="swapDay" aria-label="行う授業の曜日"></select></label>
       </div>
-      <div class="row">
-        <select id="swapDay" class="narrow" aria-label="行う授業の曜日"></select>
-        <span class="hint">の授業</span>
-        <button id="swapAdd">追加</button>
-      </div>
+      <div class="row end"><button id="swapAdd" class="pillBtn">追加</button></div>
     </details>
 
     <details class="sec" id="newTermSec">
       <summary>新しい学期を作る</summary>
-      <input id="newTermName" aria-label="新しい学期の名前">
-      <div class="row">
-        <span class="hint">開始</span><input type="date" id="newTermStart">
-        <span class="hint">終了</span><input type="date" id="newTermEnd">
+      <div class="formGrp">
+        <label class="formLine full"><input id="newTermName" placeholder="学期の名前" aria-label="新しい学期の名前"></label>
+        <label class="formLine"><span>開始</span><input type="date" id="newTermStart" aria-label="新しい学期の開始日"></label>
+        <label class="formLine"><span>終了</span><input type="date" id="newTermEnd" aria-label="新しい学期の終了日"></label>
+        <label class="formLine">今の学期の授業をコピーする<input type="checkbox" id="newTermCopy"></label>
+        <p class="hint">メモ・課題・欠席・集中講義はコピーしないよ</p>
       </div>
-      <label class="inline"><input type="checkbox" id="newTermCopy"> 今の学期の授業をコピーする（メモ・課題・欠席・集中講義はコピーしない）</label>
       <div class="row end">
-        <button id="termCreate" class="primary">作成して切り替え</button>
+        <button id="termCreate" class="primary pillBtn">作成して切り替え</button>
       </div>
     </details>
 
     <details class="sec" id="shareSec">
       <summary>時間割を共有</summary>
       <p class="hint" id="shareInfo"></p>
-      <label class="inline"><input type="checkbox" id="shareItems"> 「毎回」の持ち物も入れる</label>
-      <label class="inline"><input type="checkbox" id="shareOff"> 授業がない日・曜日の振替も入れる</label>
-      <label class="inline"><input type="checkbox" id="shareRoom"> 先生・教室・シラバスも入れる</label>
+      <div class="formGrp">
+        <label class="formLine">「毎回」の持ち物も入れる<input type="checkbox" id="shareItems"></label>
+        <label class="formLine">授業がない日・曜日の振替も入れる<input type="checkbox" id="shareOff"></label>
+        <label class="formLine">先生・教室・シラバスも入れる<input type="checkbox" id="shareRoom"></label>
+      </div>
       <p class="hint">先生の一言・課題・欠席・バイトなどの予定は送らないよ。送ったリンクを知っている人なら、アプリがなくても30日間は時間割を見られるよ</p>
       <div class="row end">
         <button id="shareCopy" type="button">コピー</button>
@@ -635,6 +632,10 @@
       <h3 class="aiKeyH">APIキー</h3>
       <!-- type="password" にすると、PC のブラウザがメモや予定を追加するたびに「パスワードを保存？」と聞いてくるので、見た目だけ伏せ字 -->
       <input id="sKey" type="text" class="secretIn" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="ここに貼り付け" aria-label="APIキー">
+      <div id="sKeySyncBox">
+        <label class="chk"><input type="checkbox" id="sKeySync"> キーをほかの端末と同期する</label>
+        <p class="hint" id="sKeySyncNote"></p>
+      </div>
       <h3 class="aiKeyH">モデル</h3>
       <select id="sModelPick" aria-label="モデル"></select>
       <input id="sModel" placeholder="モデルIDを直接入力" aria-label="モデルID" hidden>
@@ -671,11 +672,11 @@
 <script src="qrcode.js"></script>
 <script src="jsQR.js"></script>
 <script src="ai-review.js?v=318"></script>
-<script src="app.js?v=339"></script>
+<script src="app.js?v=359"></script>
 <script src="course-catalog.js?v=318"></script>
 <script src="community-courses.js?v=2"></script>
 <script src="grades.js?v=318"></script>
-<script src="agenda.js?v=325"></script>
-<script src="timeline.js?v=326"></script>
+<script src="agenda.js?v=326"></script>
+<script src="timeline.js?v=327"></script>
 </body>
 </html>
